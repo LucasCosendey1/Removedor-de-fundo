@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Removedor de Fundo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div style="text-align:center">
+  <h1>✂️ Removedor de Fundo</h1>
+  <p class="subtitle">GrabCut · OpenCV.js</p>
+</div>
+
+<p id="cv-status">⏳ Carregando OpenCV…</p>
+
+<div id="drop-zone" onclick="document.getElementById('file-input').click()">
+  <input type="file" id="file-input" accept="image/*">
+  <p>Arraste uma imagem ou <span>clique para selecionar</span></p>
+  <p style="margin-top:8px;font-size:0.78rem">PNG, JPG, WEBP</p>
+</div>
+
+<div class="panel" id="panel" style="display:none">
+  <div class="card">
+    <div class="card-label">Original</div>
+    <img id="original-img" src="" alt="Original">
+  </div>
+  <div class="card">
+    <div class="card-label">Sem fundo (editável)</div>
+    <canvas id="edit-canvas"></canvas>
+  </div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button class="tool-btn active" data-tool="none" onclick="setTool('none')">🖱️ Nenhuma</button>
+  <button class="tool-btn" data-tool="eraser" onclick="setTool('eraser')">🧽 Borracha</button>
+  <button class="tool-btn" data-tool="magic-eraser" onclick="setTool('magic-eraser')">✨🧽 Borracha mágica</button>
+  <button class="tool-btn" data-tool="magic-pen" onclick="setTool('magic-pen')">✨🖊️ Caneta mágica</button>
+</div>
+
+<div class="brush-size-control" id="brush-size-control">
+  <label for="brush-size">Tamanho do pincel</label>
+  <input type="range" id="brush-size" min="2" max="80" value="14" oninput="onBrushSizeChange(this.value)">
+  <span class="size-value" id="brush-size-value">14px</span>
+</div>
+
+<div id="brush-cursor"></div>
+<div id="radius-preview"></div>
+
+<div class="actions">
+  <button id="process-btn" onclick="processImage()">Remover fundo</button>
+  <button id="undo-btn" onclick="undo()" style="display:none">↶ Desfazer (Ctrl+Z)</button>
+  <button id="redo-btn" onclick="redo()" style="display:none">↷ Refazer (Ctrl+Y)</button>
+  <button id="reset-btn" onclick="resetEdits()">↺ Resetar edições</button>
+  <button id="download-btn" onclick="downloadResult()">⬇ Baixar PNG</button>
+</div>
+
+<p class="status" id="status"></p>
+
+<!-- Canvas oculto para processamento -->
+<canvas id="work-canvas" style="display:none"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
