@@ -401,10 +401,55 @@ function setStatus(msg, type = '') {
   el.className = 'status' + (type ? ' ' + type : '');
 }
 
-function downloadResult() {
+function toggleDownloadMenu() {
+  const menu = document.getElementById('download-menu');
+  menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+}
+
+document.addEventListener('click', e => {
+  const btn = document.getElementById('download-btn');
+  const menu = document.getElementById('download-menu');
+  if (menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+    menu.style.display = 'none';
+  }
+});
+
+function downloadResult(format) {
   if (!resultDataUrl) return;
+
+  const src = document.getElementById('edit-canvas');
+  const tmp = document.createElement('canvas');
+
+  if (format === 'ico') {
+    tmp.width = 32;
+    tmp.height = 32;
+  } else {
+    tmp.width = workW;
+    tmp.height = workH;
+  }
+
+  const ctx = tmp.getContext('2d');
+
+  if (format === 'jpeg') {
+    // Fundo branco para JPEG (não suporta transparência)
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, tmp.width, tmp.height);
+  }
+
+  ctx.drawImage(src, 0, 0, tmp.width, tmp.height);
+
+  let mimeType, extension;
+  if (format === 'jpeg') {
+    mimeType = 'image/jpeg';
+    extension = 'jpg';
+  } else {
+    // PNG e ICO: ambos exportam como PNG (ICO moderno aceita PNG internamente)
+    mimeType = 'image/png';
+    extension = format === 'ico' ? 'ico' : 'png';
+  }
+
   const a = document.createElement('a');
-  a.href = resultDataUrl;
-  a.download = 'sem-fundo.png';
+  a.href = tmp.toDataURL(mimeType, format === 'jpeg' ? 0.95 : undefined);
+  a.download = `sem-fundo.${extension}`;
   a.click();
 }
