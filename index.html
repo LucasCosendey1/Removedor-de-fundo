@@ -53,7 +53,12 @@
   <button id="undo-btn" onclick="undo()" style="display:none">↶ Desfazer (Ctrl+Z)</button>
   <button id="redo-btn" onclick="redo()" style="display:none">↷ Refazer (Ctrl+Y)</button>
   <button id="reset-btn" onclick="resetEdits()">↺ Resetar edições</button>
-  <button id="download-btn" onclick="downloadResult()">⬇ Baixar PNG</button>
+  <button id="download-btn" onclick="toggleDownloadMenu()" style="display:none">⬇ Baixar ▾</button>
+  <div id="download-menu" style="display:none; position:absolute; background:#1c1c20; border:1px solid #333; border-radius:10px; overflow:hidden; z-index:200; margin-top:4px;">
+    <button onclick="downloadResult('png')"  style="display:block;width:100%;padding:10px 20px;background:none;color:#ccc;border:none;text-align:left;cursor:pointer;font-size:0.85rem;" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='none'">🖼 PNG — com transparência</button>
+    <button onclick="downloadResult('jpeg')" style="display:block;width:100%;padding:10px 20px;background:none;color:#ccc;border:none;text-align:left;cursor:pointer;font-size:0.85rem;" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='none'">📷 JPEG — fundo branco</button>
+    <button onclick="downloadResult('ico')"  style="display:block;width:100%;padding:10px 20px;background:none;color:#ccc;border:none;text-align:left;cursor:pointer;font-size:0.85rem;" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='none'">🌐 Favicon (.ico) — 32×32</button>
+  </div>
 </div>
 
 <p class="status" id="status"></p>
