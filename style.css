@@ -158,7 +158,7 @@ h1 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; color: #fff; 
 .status.error { color: #e05c5c; }
 .status.success { color: #5ce07a; }
 
-.actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; position: relative; }
 
 .spinner {
   display: inline-block;
